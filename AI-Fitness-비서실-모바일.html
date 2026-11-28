@@ -1896,11 +1896,9 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
         ctx.fillStyle = s.color;
         this.ellipse2(labelX - 7 * k, by, 2.5 * k, 2.5 * k, 0, s.color);
         this.txt(s.label, labelX, by, fs * 0.82, 'rgba(205,220,238,.95)', 'left', 'middle', 700);
-        ctx.fillStyle = 'rgba(255,255,255,.07)';
-        this.rr(barX, by - 2.6 * k, barW, 5.2 * k, 2.6 * k);
+        this.rr(barX, by - 2.6 * k, barW, 5.2 * k, 2.6 * k, 'rgba(255,255,255,.075)');
         var wpx = Math.max(3 * k, barW * (counts[s.id] / maxN));
-        ctx.fillStyle = s.color;
-        this.rr(barX, by - 2.6 * k, wpx, 5.2 * k, 2.6 * k);
+        this.rr(barX, by - 2.6 * k, wpx, 5.2 * k, 2.6 * k, s.color);
         this.txt(String(counts[s.id]), countX, by, fs * 1.05, s.color, 'left', 'middle', 800);
       }, this);
 
@@ -1944,12 +1942,12 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
       ctx.beginPath();
       for (var i3 = 0; i3 <= 24; i3++) {
         var u2 = i3 / 24;
-        var yy2 = vTop + 12 * k - Math.pow(u2, 0.62) * 8 * k;
-        var xx2 = rx0 + rgW * u2;
+        var yy2 = vTop + 18 * k - Math.pow(u2, 0.62) * 9 * k;
+        var xx2 = rx0 + rgW * (0.06 + u2 * 0.94);
         if (i3 === 0) ctx.moveTo(xx2, yy2); else ctx.lineTo(xx2, yy2);
       }
       ctx.stroke();
-      this.line2(rx0, vTop + 13 * k, rx1, vTop + 13 * k, 'rgba(110,168,254,.22)', 1);
+      this.line2(rx0, vTop + 19.5 * k, rx1, vTop + 19.5 * k, 'rgba(110,168,254,.22)', 1);
 
       // 근력 지표 막대
       var sTop = y + 78 * k, sBase = y + bh - 8 * k;
