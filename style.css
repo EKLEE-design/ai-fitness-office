@@ -133,6 +133,7 @@ ul{margin:0;padding:0;list-style:none}
 }
 .lab-wave{flex:1 1 auto;min-width:24px;height:15px;display:block;opacity:.9}
 .lab-wave svg{width:100%;height:100%;display:block;overflow:visible}
+.lab-wave .base{fill:none;stroke:rgba(140,255,240,.16);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
 .lab-wave .wv{
   fill:none;stroke:rgba(140,255,240,.75);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;
   stroke-dasharray:130;stroke-dashoffset:130;animation:trace 3.6s linear infinite;
