@@ -730,7 +730,7 @@
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       if (em) {
-        ctx.font = (fs * 1.2).toFixed(1) + 'px "Apple Color Emoji","Noto Color Emoji",sans-serif';
+        ctx.font = (fs * 1.2).toFixed(1) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","EmojiOne Color",sans-serif';
         ctx.fillStyle = '#fff';
         ctx.fillText(em, cx0 + 5 + emW / 2, cy0 + chh / 2 + 0.4);
       } else {
@@ -972,18 +972,14 @@
       this.poly(gq, 'rgba(120,220,240,.045)', 'rgba(140,230,250,.16)');
 
       // 좌·우 유리 벽
-      this.glassWall(R.x0 + 3, R.z1 - 20, R.z0 - 20, 0, 232, 'rgba(120,220,240,.05)');
-      this.glassWall(R.x1 - 3, R.z1 - 20, R.z0 - 20, 0, 232, 'rgba(120,220,240,.045)');
+      this.glassWall(R.x0 + 3, R.z1 - 6, R.z0 + 4, 0, 232, 'rgba(120,220,240,.05)');
+      this.glassWall(R.x1 - 3, R.z1 - 6, R.z0 + 4, 0, 232, 'rgba(120,220,240,.045)');
 
       // 워크스테이션 사이 유리 칸막이
       this.glassWallX(R.x0, -196, -139, 43, 120, 'rgba(150,230,250,.05)');
       this.glassWallX(R.x0, -196, 83, 43, 120, 'rgba(150,230,250,.05)');
       this.glassWallX(196, R.x1, -139, 43, 120, 'rgba(150,230,250,.045)');
       this.glassWallX(196, R.x1, 83, 43, 120, 'rgba(150,230,250,.045)');
-
-      // 천장 조명 스트립
-      this.ceilingStrip(-150, -98, -350, 150);
-      this.ceilingStrip(98, 150, -350, 150);
 
       // 벽시계 (홀로그램)
       var ck = this.project(-246, 238, R.z0 + 2);

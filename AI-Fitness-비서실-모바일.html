@@ -331,7 +331,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 }
 .otool:active{color:var(--accent);border-color:rgba(47,224,201,.45);transform:scale(.95)}
 .office-hint{
-  position:absolute;left:50%;transform:translateX(-50%);top:52px;
+  position:absolute;left:50%;transform:translateX(-50%);bottom:calc(104px + 6px);
   font-size:10px;color:#93aac6;background:rgba(8,16,26,.66);border:1px solid rgba(140,220,240,.14);
   padding:4px 11px;border-radius:20px;pointer-events:none;white-space:nowrap;z-index:3;
   transition:opacity .4s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
@@ -379,7 +379,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .asg .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--c,#1c2a3d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
 .asg.on{border-color:rgba(47,224,201,.55);background:linear-gradient(160deg,rgba(47,224,201,.18),rgba(47,224,201,.06));color:#d8fff8;box-shadow:0 6px 16px rgba(47,224,201,.14)}
 .asg.on .av{box-shadow:0 0 0 2px rgba(47,224,201,.3), 0 0 14px rgba(47,224,201,.35)}
-.asg.all{grid-column:span 3;flex-direction:row;justify-content:center;gap:7px;padding:8px}
+.asg.all{grid-column:1/-1;flex-direction:row;justify-content:center;gap:7px;padding:8px}
 .hintbox{
   font-size:11px;color:#8fa6c2;line-height:1.6;
   background:linear-gradient(150deg,rgba(110,168,254,.1),rgba(110,168,254,.04));
@@ -1519,7 +1519,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       if (em) {
-        ctx.font = (fs * 1.2).toFixed(1) + 'px "Apple Color Emoji","Noto Color Emoji",sans-serif';
+        ctx.font = (fs * 1.2).toFixed(1) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","EmojiOne Color",sans-serif';
         ctx.fillStyle = '#fff';
         ctx.fillText(em, cx0 + 5 + emW / 2, cy0 + chh / 2 + 0.4);
       } else {
@@ -1761,18 +1761,14 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
       this.poly(gq, 'rgba(120,220,240,.045)', 'rgba(140,230,250,.16)');
 
       // 좌·우 유리 벽
-      this.glassWall(R.x0 + 3, R.z1 - 20, R.z0 - 20, 0, 232, 'rgba(120,220,240,.05)');
-      this.glassWall(R.x1 - 3, R.z1 - 20, R.z0 - 20, 0, 232, 'rgba(120,220,240,.045)');
+      this.glassWall(R.x0 + 3, R.z1 - 6, R.z0 + 4, 0, 232, 'rgba(120,220,240,.05)');
+      this.glassWall(R.x1 - 3, R.z1 - 6, R.z0 + 4, 0, 232, 'rgba(120,220,240,.045)');
 
       // 워크스테이션 사이 유리 칸막이
       this.glassWallX(R.x0, -196, -139, 43, 120, 'rgba(150,230,250,.05)');
       this.glassWallX(R.x0, -196, 83, 43, 120, 'rgba(150,230,250,.05)');
       this.glassWallX(196, R.x1, -139, 43, 120, 'rgba(150,230,250,.045)');
       this.glassWallX(196, R.x1, 83, 43, 120, 'rgba(150,230,250,.045)');
-
-      // 천장 조명 스트립
-      this.ceilingStrip(-150, -98, -350, 150);
-      this.ceilingStrip(98, 150, -350, 150);
 
       // 벽시계 (홀로그램)
       var ck = this.project(-246, 238, R.z0 + 2);

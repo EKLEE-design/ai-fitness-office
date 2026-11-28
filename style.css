@@ -312,7 +312,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 }
 .otool:active{color:var(--accent);border-color:rgba(47,224,201,.45);transform:scale(.95)}
 .office-hint{
-  position:absolute;left:50%;transform:translateX(-50%);top:52px;
+  position:absolute;left:50%;transform:translateX(-50%);bottom:calc(104px + 6px);
   font-size:10px;color:#93aac6;background:rgba(8,16,26,.66);border:1px solid rgba(140,220,240,.14);
   padding:4px 11px;border-radius:20px;pointer-events:none;white-space:nowrap;z-index:3;
   transition:opacity .4s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
@@ -360,7 +360,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .asg .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--c,#1c2a3d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
 .asg.on{border-color:rgba(47,224,201,.55);background:linear-gradient(160deg,rgba(47,224,201,.18),rgba(47,224,201,.06));color:#d8fff8;box-shadow:0 6px 16px rgba(47,224,201,.14)}
 .asg.on .av{box-shadow:0 0 0 2px rgba(47,224,201,.3), 0 0 14px rgba(47,224,201,.35)}
-.asg.all{grid-column:span 3;flex-direction:row;justify-content:center;gap:7px;padding:8px}
+.asg.all{grid-column:1/-1;flex-direction:row;justify-content:center;gap:7px;padding:8px}
 .hintbox{
   font-size:11px;color:#8fa6c2;line-height:1.6;
   background:linear-gradient(150deg,rgba(110,168,254,.1),rgba(110,168,254,.04));
