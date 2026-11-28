@@ -1,4 +1,4 @@
-/* AI Fitness 비서실 — 서비스 워커 (오프라인 캐시) */
+/* AI Fitness 비서실 — 서비스 워커 (오프라인 캐시 · 디자인 v2) */
 var CACHE = 'aifo-cache-v2';
 var ASSETS = [
   './',
@@ -31,37 +31,26 @@ self.addEventListener('activate', function (e) {
   );
 });
 
+/* 온라인일 때는 항상 최신 파일을 쓰고(업데이트 즉시 반영), 오프라인일 때는 캐시로 동작 */
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // 문서 요청: 네트워크 우선, 실패 시 캐시
-  if (req.mode === 'navigate') {
-    e.respondWith(
-      fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put('./index.html', copy); });
-        return res;
-      }).catch(function () {
-        return caches.match('./index.html').then(function (r) { return r || caches.match('./'); });
-      })
-    );
-    return;
-  }
-
-  // 정적 자산: 캐시 우선
   e.respondWith(
-    caches.match(req).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).then(function (res) {
-        if (res && res.status === 200) {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        }
-        return res;
-      }).catch(function () { return hit; });
+    fetch(req).then(function (res) {
+      if (res && res.status === 200) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () { });
+      }
+      return res;
+    }).catch(function () {
+      return caches.match(req).then(function (hit) {
+        if (hit) return hit;
+        if (req.mode === 'navigate') return caches.match('./index.html');
+        return undefined;
+      });
     })
   );
 });
