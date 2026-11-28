@@ -472,7 +472,7 @@
           var dx = e.clientX - start.x, dy = e.clientY - start.y;
           self.moved = Math.max(self.moved, Math.abs(dx) + Math.abs(dy));
           if (self.moved > 3) killHint();
-          if (self.moved > 4 && !captured) {
+          if (self.moved > 8 && !captured) {
             captured = true;
             try { if (vp.setPointerCapture) vp.setPointerCapture(e.pointerId); } catch (err) { }
           }
