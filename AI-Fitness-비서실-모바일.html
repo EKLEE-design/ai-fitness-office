@@ -316,7 +316,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
   filter:blur(26px) saturate(1.25) brightness(1.04);opacity:.55;pointer-events:none;
 }
 .scene-viewport::after{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
   background:
     linear-gradient(180deg,rgba(247,251,255,.72) 0%,rgba(247,251,255,0) 22%,rgba(247,251,255,0) 74%,rgba(238,246,255,.92) 100%),
     radial-gradient(120% 70% at 50% 45%,rgba(0,102,204,0) 55%,rgba(214,232,252,.55) 100%);
@@ -339,7 +339,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 
 /* ----- 상단 업무 현황 전광판 (일러스트 우측 '종합 상태' 열에 얹음) ----- */
 .hud-board{
-  position:absolute;left:51.2%;top:4.6%;width:29.6%;height:22.6%;
+  position:absolute;left:51.2%;top:4.6%;width:29.6%;height:21.5%;
   display:flex;flex-direction:column;gap:1px;
   padding:3.5% 3% 2.5%;
   border-radius:10px;
@@ -684,14 +684,14 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
               </div>
 
               <!-- 비서 자리 핫스팟 -->
-              <button class="hot" data-hot="director" style="--x:48%;--y:26.5%;--c:#2563EB;--cr:rgba(37,99,235,.22)"><span class="hot-d"></span>AI 비서실장</button>
-              <button class="hot" data-hot="wod" style="--x:16%;--y:34.5%;--c:#0D9488;--cr:rgba(13,148,136,.22)"><span class="hot-d"></span>운동처방</button>
-              <button class="hot" data-hot="adm" style="--x:80.5%;--y:35.5%;--c:#2563EB;--cr:rgba(37,99,235,.22)"><span class="hot-d"></span>행정지원</button>
-              <button class="hot" data-hot="dat" style="--x:12%;--y:49.5%;--c:#7C3AED;--cr:rgba(124,58,237,.22)"><span class="hot-d"></span>데이터</button>
-              <button class="hot" data-hot="res" style="--x:86%;--y:50.5%;--c:#D97706;--cr:rgba(217,119,6,.22)"><span class="hot-d"></span>학술연구</button>
-              <button class="hot" data-hot="meeting" style="--x:50%;--y:69%;--c:#0EA5E9;--cr:rgba(14,165,233,.22)"><span class="hot-d"></span>중앙 회의실</button>
-              <button class="hot" data-hot="spc" style="--x:59%;--y:72.5%;--c:#DB2777;--cr:rgba(219,39,119,.22)"><span class="hot-d"></span>우주체력</button>
-              <button class="hot" data-hot="aix" style="--x:65%;--y:81%;--c:#16A34A;--cr:rgba(22,163,74,.22)"><span class="hot-d"></span>AI 혁신</button>
+              <button class="hot" data-hot="director" style="--x:46%;--y:28.4%;--c:#2563EB;--cr:rgba(37,99,235,.22)"><span class="hot-d"></span>AI 비서실장</button>
+              <button class="hot" data-hot="wod" style="--x:17%;--y:36%;--c:#0D9488;--cr:rgba(13,148,136,.22)"><span class="hot-d"></span>운동처방</button>
+              <button class="hot" data-hot="adm" style="--x:79.5%;--y:36.5%;--c:#2563EB;--cr:rgba(37,99,235,.22)"><span class="hot-d"></span>행정지원</button>
+              <button class="hot" data-hot="dat" style="--x:13%;--y:51%;--c:#7C3AED;--cr:rgba(124,58,237,.22)"><span class="hot-d"></span>데이터</button>
+              <button class="hot" data-hot="res" style="--x:87%;--y:52.5%;--c:#D97706;--cr:rgba(217,119,6,.22)"><span class="hot-d"></span>학술연구</button>
+              <button class="hot" data-hot="meeting" style="--x:46%;--y:70.5%;--c:#0EA5E9;--cr:rgba(14,165,233,.22)"><span class="hot-d"></span>중앙 회의실</button>
+              <button class="hot" data-hot="spc" style="--x:66%;--y:74.5%;--c:#DB2777;--cr:rgba(219,39,119,.22)"><span class="hot-d"></span>우주체력</button>
+              <button class="hot" data-hot="aix" style="--x:65%;--y:81.5%;--c:#16A34A;--cr:rgba(22,163,74,.22)"><span class="hot-d"></span>AI 혁신</button>
             </div>
           </div>
         </div>
@@ -1240,7 +1240,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
       this.bw = bw; this.bh = bh;
       this.box.style.width = bw.toFixed(1) + 'px';
       this.box.style.height = bh.toFixed(1) + 'px';
-      this.box.style.setProperty('--hbf', clamp(bw / 39, 8.4, 16).toFixed(1) + 'px');
+      this.box.style.setProperty('--hbf', clamp(bw / 36, 9.2, 16).toFixed(1) + 'px');
       this.apply(true);
     },
 
