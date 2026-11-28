@@ -972,8 +972,8 @@
       this.poly(gq, 'rgba(120,220,240,.045)', 'rgba(140,230,250,.16)');
 
       // 좌·우 유리 벽
-      this.glassWall(R.x0 + 3, R.z1 - 6, R.z0 + 4, 0, 232, 'rgba(120,220,240,.05)');
-      this.glassWall(R.x1 - 3, R.z1 - 6, R.z0 + 4, 0, 232, 'rgba(120,220,240,.045)');
+      this.glassWall(R.x0 + 3, -40, R.z0 + 4, 0, 214, 'rgba(120,220,240,.05)');
+      this.glassWall(R.x1 - 3, -40, R.z0 + 4, 0, 214, 'rgba(120,220,240,.045)');
 
       // 워크스테이션 사이 유리 칸막이
       this.glassWallX(R.x0, -196, -139, 43, 120, 'rgba(150,230,250,.05)');
@@ -1009,7 +1009,7 @@
       }
       // 상단 레일
       var r0 = this.project(fixedX, y1, zA), r1 = this.project(fixedX, y1, zB);
-      this.line2(r0.x, r0.y, r1.x, r1.y, 'rgba(170,240,255,.4)', 2);
+      this.line2(r0.x, r0.y, r1.x, r1.y, 'rgba(170,240,255,.22)', 1.4);
       // 유리 반사
       var g0 = this.project(fixedX, y1 * 0.55, zB * 0.35 + zA * 0.65);
       var g1 = this.project(fixedX, y0 + (y1 - y0) * 0.15, zB * 0.35 + zA * 0.65);
@@ -1168,6 +1168,15 @@
         so_rr(self, bx, sBase - hgt, bwidth * 0.56, hgt, 1.6 * k);
       });
 
+      // 홀로그램 스캔 라인
+      var scanY = y + 21 * k + ((t / 24) % Math.max(8, bh - 26 * k));
+      var sg = ctx.createLinearGradient(0, scanY - 7 * k, 0, scanY + 7 * k);
+      sg.addColorStop(0, 'rgba(120,255,235,0)');
+      sg.addColorStop(0.5, 'rgba(120,255,235,.13)');
+      sg.addColorStop(1, 'rgba(120,255,235,0)');
+      ctx.fillStyle = sg;
+      ctx.fillRect(x + 4 * k, scanY - 7 * k, bw - 8 * k, 14 * k);
+
       // 하단 좌표 텍스트
       this.txt('SECTOR B1 · 체력과학 연구소', x + 10 * k, y + bh - 5 * k, fs * 0.6, 'rgba(120,170,200,.6)', 'left', 'middle', 600);
 
@@ -1221,7 +1230,8 @@
           self.box(x0 - 1, x0 + 7, zc + 26, zc + 46, 43, 48, '#37506b');
           // 의자
           self.box(x0 - 40, x0 - 8, zc - 20, zc + 20, 0, 32, '#1b2c40', { topColor: '#26405c' });
-          // 소품
+          // 역할색 바닥 글로우 · 소품
+          self.disc3(-250, 0.9, zc, 74, 'rgba(' + self.rgb(lr.color) + ',.05)', 'rgba(' + self.rgb(lr.color) + ',.16)');
           self.drawProp(lr, -232, zc + 30, 43);
           self.holoIcon(lr, -246, 100, zc);
         }, 4);
@@ -1237,6 +1247,7 @@
           self.box(x1 - 30, x1 - 8, zc - 44, zc - 18, 43, 45, '#2c4258');
           self.box(x1 - 7, x1 + 1, zc + 26, zc + 46, 43, 48, '#37506b');
           self.box(x1 + 8, x1 + 40, zc - 20, zc + 20, 0, 32, '#1b2c40', { topColor: '#26405c' });
+          self.disc3(250, 0.9, zc, 74, 'rgba(' + self.rgb(rr2.color) + ',.05)', 'rgba(' + self.rgb(rr2.color) + ',.16)');
           self.drawProp(rr2, 232, zc + 30, 43);
           self.holoIcon(rr2, 246, 100, zc);
         }, 4);
@@ -2515,6 +2526,10 @@
     refreshCounts();
     bindUI();
     Office.init();
+    setTimeout(function () {
+      var h = $('#office-hint');
+      if (h) h.style.opacity = '0';
+    }, 7000);
     updateClock();
     setInterval(updateClock, 20000);
     window.__aifoOffice = Office;   // 진단용 (build/verify.mjs)
