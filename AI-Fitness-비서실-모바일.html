@@ -200,6 +200,11 @@ ul{margin:0;padding:0;list-style:none}
   .lab-chip b,.lab-wake b{font-size:10px}
   .lab-wake{padding:2px 7px;min-height:24px}
 }
+/* 아주 좁은 화면(320~345px): 장식 배지를 점으로만 표시해 시계가 잘리지 않게 */
+@media (max-width:345px){
+  .lab-badge{font-size:0;padding:5px 6px;gap:0}
+  .lab-badge i{margin:0;box-shadow:none}
+}
 
 main#views{flex:1 1 auto;position:relative;min-height:0;overflow:hidden}
 .view{
