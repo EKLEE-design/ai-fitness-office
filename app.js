@@ -710,7 +710,7 @@
       }
 
       // 이름표 (작고 둥글게)
-      var fs = clamp(19 * S, 7.4, 9.2);
+      var fs = clamp(19 * S, 8, 10.4);
       var fam = 'px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
       var label2 = label || ch.short || ch.name;
       ctx.font = '700 ' + fs.toFixed(1) + fam;
@@ -826,7 +826,8 @@
       });
       var sc = this.base * this.zoom;
       this.cx = w / 2 - ((Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2) * sc;
-      this.cy = h * 0.495 - ((Math.min.apply(null, vs) + Math.max.apply(null, vs)) / 2) * sc;
+      var cyBias = h > w ? 0.45 : 0.495;
+      this.cy = h * cyBias - ((Math.min.apply(null, vs) + Math.max.apply(null, vs)) / 2) * sc;
 
       this.hits = [];
       this.items = [];
@@ -1542,7 +1543,7 @@
       var ctx = this.ctx;
       var S = this.scale;
       var label = '중앙 회의실';
-      var fs = clamp(19 * S, 7.4, 9.2);
+      var fs = clamp(19 * S, 8, 10.4);
       ctx.font = '700 ' + fs.toFixed(1) + 'px -apple-system,"Noto Sans KR",sans-serif';
       var tw = ctx.measureText(label).width;
       var bw = tw + 26, bh = fs + 7.6;
