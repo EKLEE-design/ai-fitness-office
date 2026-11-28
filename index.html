@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
-<meta name="theme-color" content="#0b1220">
-<meta name="description" content="AI Fitness 비서실 — 3D 가상 사무실, 업무 지시, 현황 보드, 회의실, 메모를 한 화면에서.">
+<meta name="theme-color" content="#060A14">
+<meta name="description" content="AI Fitness 비서실 — 사이언스 랩 3D 가상 사무실, 업무 지시, 현황 보드, 회의실, 메모를 한 화면에서.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -19,14 +19,25 @@
 <div class="app">
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark">🏢</div>
+      <div class="brand-mark">🧬</div>
       <div class="brand-txt">
-        <h1>AI Fitness 비서실<span class="brand-live"><i></i>LIVE</span></h1>
+        <h1>AI Fitness 비서실<span class="brand-live"><i></i>LAB</span></h1>
         <p>6개 전문 비서 · <span id="clock">--:--</span> 기준</p>
       </div>
     </div>
     <button class="hdr-btn" id="btn-office-info" aria-label="비서실 소개">ℹ︎</button>
   </header>
+
+  <div class="labstrip" aria-hidden="true">
+    <span class="lab-badge"><i></i>LAB ONLINE</span>
+    <span class="lab-wave">
+      <svg viewBox="0 0 120 20" preserveAspectRatio="none">
+        <path class="wv" d="M0 10 H16 l3 -6 l3 12 l3 -9 l3 4 H38 l3 -8 l3 14 l3 -10 l3 4 H60 l3 -5 l3 9 l3 -7 H88 l3 -4 l3 7 l3 -5 H120"/>
+      </svg>
+    </span>
+    <span class="lab-chip"><b id="lab-doing">0</b>진행</span>
+    <span class="lab-chip"><b id="lab-review">0</b>검토</span>
+  </div>
 
   <main id="views">
     <!-- ============ 1. 3D 사무실 ============ -->

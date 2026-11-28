@@ -1,5 +1,5 @@
 /* AI Fitness 비서실 — 서비스 워커 (오프라인 캐시) */
-var CACHE = 'aifo-cache-v1';
+var CACHE = 'aifo-cache-v2';
 var ASSETS = [
   './',
   './index.html',
