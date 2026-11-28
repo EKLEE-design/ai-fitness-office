@@ -1256,7 +1256,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
   var WAKE_MSG = {
     on: '화면 켜짐 유지 중 — 앱을 보는 동안 화면이 꺼지지 않습니다. 눌러서 끕니다.',
     wait: '화면 켜짐 유지 켜짐 — 앱으로 돌아오면 다시 유지됩니다. 눌러서 끕니다.',
-    warn: '지금은 화면 유지를 시작하지 못했습니다(절전 모드·배터리 등). 눌러서 다시 시도합니다.',
+    warn: '지금은 화면 유지를 시작하지 못했습니다(절전 모드·배터리 등). 화면이 자동으로 꺼지는 상태이며, 눌러서 끕니다.',
     off: '화면 켜짐 유지가 꺼져 있습니다. 눌러서 켭니다.',
     na: '이 브라우저에서는 화면 켜짐 유지를 지원하지 않습니다.'
   };
@@ -1267,6 +1267,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
     enabled: true,          // 저장값이 없으면 기본 켜짐
     sentinel: null,         // 현재 잡고 있는 WakeLockSentinel
     blocked: false,         // 요청이 거절된 상태(절전 모드 등)
+    reqSeq: 0,              // 최신 요청 식별자(늦게 도착한 응답 무시)
     lastResult: '',
     lastTry: 0,
     stats: { requests: 0, granted: 0, failed: 0, releases: 0 },
@@ -1309,10 +1310,15 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 
       this.stats.requests++;
       this.lastTry = Date.now();
+      var seq = ++this.reqSeq;
       try {
         var p = navigator.wakeLock.request('screen');
         if (!p || typeof p.then !== 'function') throw new Error('wakeLock.request returned no promise');
         p.then(function (sentinel) {
+          if (seq !== self.reqSeq || !self.enabled) {   // 그 사이에 꺼졌거나 더 새 요청이 있음
+            try { if (sentinel && sentinel.release) sentinel.release(); } catch (e) { }
+            return;
+          }
           self.sentinel = sentinel;
           self.blocked = false;
           self.lastResult = 'granted';
@@ -1329,6 +1335,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
           if (opts.notify) toast('화면 켜짐 유지를 시작했습니다. 앱을 보는 동안 화면이 꺼지지 않습니다.');
           self.render();
         }, function (err) {
+          if (seq !== self.reqSeq) return;
           self.sentinel = null;
           self.blocked = true;
           self.lastResult = (err && err.name) || 'error';
@@ -1354,6 +1361,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
       var s = this.sentinel;
       this.sentinel = null;
       this.blocked = false;
+      this.reqSeq++;             // 진행 중이던 요청 결과는 무시
       if (s) {
         this.stats.releases++;
         try {
@@ -1372,6 +1380,10 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
         return;
       }
       if (this.enabled && this.state() === 'warn') {   // 거절 상태 → 다시 시도
+        this.request({ notify: true });
+        return;
+      }
+      if (this.enabled && this.state() === 'warn') {   // 거절 상태 → 다시 한 번 요청
         this.request({ notify: true });
         return;
       }

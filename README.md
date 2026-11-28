@@ -29,7 +29,7 @@
 
 | 파일 | 설명 |
 | --- | --- |
-| `AI-Fitness-비서실-모바일.html` | **단일 파일판**(약 445KB). CSS·JS·이미지가 모두 base64로 들어 있어 파일만 열면 바로 동작(오프라인 100%) |
+| `AI-Fitness-비서실-모바일.html` | **단일 파일판**(약 446KB). CSS·JS·이미지가 모두 base64로 들어 있어 파일만 열면 바로 동작(오프라인 100%) |
 | `index.html` | 폴더형 버전의 시작 페이지 (`style.css`, `app.js`, `office-scene.webp` 참조) |
 | `style.css` | 화면 디자인 + 3D 씬(줌/팬·핫스팟·전광판·하단 도크) 스타일 |
 | `app.js` | 앱 전체 로직 + 3D 씬 상호작용(외부 라이브러리 없음) |
@@ -126,7 +126,7 @@ python3 build/make_scene.py
 # 1) style.css / app.js / index.html 수정 후 단일 파일판 재생성
 python3 build/build_singlefile.py     # → AI-Fitness-비서실-모바일.html
 
-# 2) 자동 검증 (DOM 실행 + 런타임 오류 + 기능 88개 항목)
+# 2) 자동 검증 (DOM 실행 + 런타임 오류 + 기능 92개 항목)
 export HAPPY_DOM_PATH=/path/to/happy-dom/lib/index.js   # happy-dom 준비 필요
 node build/verify.mjs                 # 폴더판(index.html + app.js) 검증
 MODE=single node build/verify.mjs     # 단일 파일판 검증
@@ -143,8 +143,8 @@ MODE=single node build/verify.mjs     # 단일 파일판 검증
 | --- | --- |
 | JS 구문 검사 (`node --check app.js`) | 통과 |
 | 단일 파일판 인라인 무결성(스크립트·스타일·로고·씬 base64) | 통과 |
-| DOM 실행 검증 — `index.html` (폴더판) | **88/88 통과**, 런타임 오류 0 |
-| DOM 실행 검증 — `AI-Fitness-비서실-모바일.html` (단일판) | **88/88 통과**, 런타임 오류 0 |
+| DOM 실행 검증 — `index.html` (폴더판) | **92/92 통과**, 런타임 오류 0 |
+| DOM 실행 검증 — `AI-Fitness-비서실-모바일.html` (단일판) | **92/92 통과**, 런타임 오류 0 |
 | 3D 씬 — 핫스팟 8개·전광판 4행·씬 박스 크기 계산·좌표(4~96%) | 통과 |
 | 화면 켜짐 유지 — 기본 켜짐·칩 전환·저장값(localStorage)·탭 복귀 자동 재요청·거절(절전) 안내·미지원 안내 | 통과 |
 | 핫스팟 터치 → 비서 상세 시트 / 전광판 헤더 → 현황 / 전광판 행 → 단계 필터 / 회의실 핀 → 회의실 | 통과 |
