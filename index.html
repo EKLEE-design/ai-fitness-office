@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=949f914a">
+<link rel="stylesheet" href="style.css?v=97aed0d0">
 </head>
 <body>
 <div class="app">
@@ -28,14 +28,16 @@
     <button class="hdr-btn" id="btn-office-info" aria-label="비서실 소개">ℹ︎</button>
   </header>
 
-  <div class="labstrip" aria-hidden="true">
-    <span class="lab-badge"><i></i>LAB ONLINE</span>
-    <span class="lab-wave">
+  <div class="labstrip">
+    <span class="lab-badge" aria-hidden="true"><i></i>LAB ONLINE</span>
+    <span class="lab-wave" aria-hidden="true">
       <svg viewBox="0 0 120 20" preserveAspectRatio="none">
         <path class="base" d="M0 10 H16 l3 -6 l3 12 l3 -9 l3 4 H38 l3 -8 l3 14 l3 -10 l3 4 H60 l3 -5 l3 9 l3 -7 H88 l3 -4 l3 7 l3 -5 H120"/>
         <path class="wv" d="M0 10 H16 l3 -6 l3 12 l3 -9 l3 4 H38 l3 -8 l3 14 l3 -10 l3 4 H60 l3 -5 l3 9 l3 -7 H88 l3 -4 l3 7 l3 -5 H120"/>
       </svg>
     </span>
+    <button class="lab-chip lab-wake on" id="wake-toggle" type="button" aria-pressed="true"
+            title="화면 켜짐 유지 중 — 눌러서 끄기" aria-label="화면 켜짐 유지: 켜짐"><span class="wake-ic" id="wake-ic" aria-hidden="true">🔆</span><b id="wake-label">화면유지</b></button>
     <span class="lab-chip"><b id="lab-doing">0</b>진행</span>
     <span class="lab-chip"><b id="lab-review">0</b>검토</span>
     <span class="lab-chip lab-clock"><b id="clock">--:--</b>KST</span>
@@ -257,6 +259,6 @@
 </div>
 <div id="toast"></div>
 
-<script src="app.js?v=949f914a"></script>
+<script src="app.js?v=97aed0d0"></script>
 </body>
 </html>

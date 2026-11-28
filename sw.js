@@ -1,5 +1,5 @@
-/* AI FITNESS 비서실 — 서비스 워커 (오프라인 캐시 · v4 3D 일러스트 씬) */
-var CACHE = 'aifo-cache-v4';
+/* AI FITNESS 비서실 — 서비스 워커 (오프라인 캐시 · v5 화면 켜짐 유지) */
+var CACHE = 'aifo-cache-v5';
 var ASSETS = [
   './',
   './index.html',

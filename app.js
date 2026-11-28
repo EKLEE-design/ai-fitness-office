@@ -315,6 +315,191 @@
   }
 
   /* ---------------------------------------------------------
+     3.5 화면 켜짐 유지 (Screen Wake Lock)
+       · 앱을 보고 있는 동안 휴대폰 화면이 꺼지지 않게 유지
+       · 기본값 켜짐, 상단 상태 칩으로 끄고 켜기 (localStorage 저장)
+       · 미지원 · 절전 모드 거절 시에도 오류 없이 상태만 안내
+  --------------------------------------------------------- */
+  var WAKE_KEY = 'aifo.wakeLock.v1';
+  var WAKE_MSG = {
+    on: '화면 켜짐 유지 중 — 앱을 보는 동안 화면이 꺼지지 않습니다. 눌러서 끕니다.',
+    wait: '화면 켜짐 유지 켜짐 — 앱으로 돌아오면 다시 유지됩니다. 눌러서 끕니다.',
+    warn: '지금은 화면 유지를 시작하지 못했습니다(절전 모드·배터리 등). 눌러서 다시 시도합니다.',
+    off: '화면 켜짐 유지가 꺼져 있습니다. 눌러서 켭니다.',
+    na: '이 브라우저에서는 화면 켜짐 유지를 지원하지 않습니다.'
+  };
+
+  var Wake = {
+    KEY: WAKE_KEY,
+    supported: false,
+    enabled: true,          // 저장값이 없으면 기본 켜짐
+    sentinel: null,         // 현재 잡고 있는 WakeLockSentinel
+    blocked: false,         // 요청이 거절된 상태(절전 모드 등)
+    lastResult: '',
+    lastTry: 0,
+    stats: { requests: 0, granted: 0, failed: 0, releases: 0 },
+
+    /* 저장값·지원 여부 읽기 */
+    load: function () {
+      var raw = null;
+      try { raw = localStorage.getItem(this.KEY); } catch (e) { raw = null; }
+      this.enabled = (raw === '0') ? false : true;
+      this.supported = !!(navigator.wakeLock && typeof navigator.wakeLock.request === 'function');
+      if (raw !== '0' && raw !== '1') this.save();   // 기본값(켜짐)을 처음 한 번 저장
+      return this;
+    },
+
+    save: function () {
+      try { localStorage.setItem(this.KEY, this.enabled ? '1' : '0'); } catch (e) { }
+    },
+
+    /* 지원 여부 다시 확인(브라우저 정책 변경·다른 환경) */
+    refresh: function () {
+      this.supported = !!(navigator.wakeLock && typeof navigator.wakeLock.request === 'function');
+      this.render();
+      return this;
+    },
+
+    state: function () {
+      if (!this.supported) return 'na';
+      if (!this.enabled) return 'off';
+      if (this.sentinel) return 'on';
+      return this.blocked ? 'warn' : 'wait';
+    },
+
+    /* 화면 잠금 요청 — 실패해도 예외를 밖으로 내보내지 않는다 */
+    request: function (opts) {
+      opts = opts || {};
+      var self = this;
+      if (!this.supported || !this.enabled) { this.render(); return null; }
+      if (this.sentinel) { this.render(); return this.sentinel; }
+      if (document.hidden) { this.render(); return null; }
+
+      this.stats.requests++;
+      this.lastTry = Date.now();
+      try {
+        var p = navigator.wakeLock.request('screen');
+        if (!p || typeof p.then !== 'function') throw new Error('wakeLock.request returned no promise');
+        p.then(function (sentinel) {
+          self.sentinel = sentinel;
+          self.blocked = false;
+          self.lastResult = 'granted';
+          self.stats.granted++;
+          try {
+            if (sentinel && typeof sentinel.addEventListener === 'function') {
+              sentinel.addEventListener('release', function () {
+                if (self.sentinel === sentinel) self.sentinel = null;
+                self.stats.releases++;
+                self.render();
+              });
+            }
+          } catch (e) { }
+          if (opts.notify) toast('화면 켜짐 유지를 시작했습니다. 앱을 보는 동안 화면이 꺼지지 않습니다.');
+          self.render();
+        }, function (err) {
+          self.sentinel = null;
+          self.blocked = true;
+          self.lastResult = (err && err.name) || 'error';
+          self.stats.failed++;
+          if (opts.notify) {
+            toast('화면 유지를 시작하지 못했습니다(' + self.lastResult + '). 절전 모드이거나 배터리가 부족할 수 있습니다.');
+          }
+          self.render();
+        });
+      } catch (e) {
+        this.sentinel = null;
+        this.blocked = true;
+        this.lastResult = (e && e.name) || 'error';
+        this.stats.failed++;
+        if (opts.notify) toast('화면 유지를 시작하지 못했습니다. 이 브라우저에서는 지원되지 않을 수 있습니다.');
+        this.render();
+      }
+      return null;
+    },
+
+    /* 잠금 해제 */
+    release: function () {
+      var s = this.sentinel;
+      this.sentinel = null;
+      this.blocked = false;
+      if (s) {
+        this.stats.releases++;
+        try {
+          var r = s.release();
+          if (r && typeof r.then === 'function') r.then(function () { }, function () { });
+        } catch (e) { }
+      }
+      this.render();
+    },
+
+    /* 사용자가 칩을 눌렀을 때 */
+    tap: function () {
+      if (!this.supported) {
+        this.refresh();
+        toast('이 브라우저에서는 화면 켜짐 유지를 지원하지 않습니다. Chrome 최신 버전에서 https 주소(또는 설치형 앱)로 열면 사용할 수 있습니다.');
+        return;
+      }
+      if (this.enabled && this.state() === 'warn') {   // 거절 상태 → 다시 시도
+        this.request({ notify: true });
+        return;
+      }
+      this.enabled = !this.enabled;
+      this.save();
+      if (this.enabled) {
+        this.request({ notify: true });
+      } else {
+        this.release();
+        toast('화면 유지를 껐습니다. 이제 화면이 자동으로 꺼집니다.');
+      }
+      this.render();
+    },
+
+    /* 상단 상태 칩 표시 */
+    render: function () {
+      var btn = $('#wake-toggle');
+      if (!btn) return;
+      var st = this.state();
+      var ic = $('#wake-ic'), lb = $('#wake-label');
+      var icon = (st === 'on' || st === 'wait') ? '🔆' : (st === 'warn' ? '⚠️' : '🌙');
+      var label = (st === 'off' || st === 'na') ? '기본' : '화면유지';
+      btn.className = 'lab-chip lab-wake ' + st;
+      btn.setAttribute('aria-pressed', this.enabled && st !== 'na' ? 'true' : 'false');
+      btn.setAttribute('title', WAKE_MSG[st] || WAKE_MSG.off);
+      btn.setAttribute('aria-label', '화면 켜짐 유지: ' + (WAKE_MSG[st] || WAKE_MSG.off));
+      if (ic) ic.textContent = icon;
+      if (lb) lb.textContent = label;
+    },
+
+    init: function () {
+      var self = this;
+      this.load();
+      var btn = $('#wake-toggle');
+      if (btn) {
+        btn.addEventListener('click', function (e) { e.preventDefault(); self.tap(); });
+      }
+      // 앱이 다시 보이면(브라우저가 자동 해제한 뒤) 자동 재요청
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { self.sentinel = null; self.render(); }
+        else self.request();
+      });
+      window.addEventListener('pageshow', function () { self.request(); });
+      window.addEventListener('focus', function () {
+        if (!self.sentinel) self.request();
+      });
+      // 잠금이 풀린 뒤 사용자가 앱을 조작하면 10초 간격으로 한 번씩 재시도
+      document.addEventListener('pointerdown', function (e) {
+        if (!self.enabled || !self.supported || self.sentinel || document.hidden) return;
+        if (btn && e && e.target && btn.contains(e.target)) return;
+        if (Date.now() - self.lastTry < 10000) return;
+        self.request();
+      }, true);
+      this.render();
+      this.request();
+      return this;
+    }
+  };
+
+  /* ---------------------------------------------------------
      4. 3D 사무실 (일러스트 씬 · 줌/팬 · 핫스팟)
   --------------------------------------------------------- */
   var SCENE_W = 900, SCENE_H = 1285;   // office-scene 이미지 원본 비율
@@ -1389,6 +1574,7 @@
     renderMeetingHistory();
     refreshCounts();
     bindUI();
+    Wake.init();
     Office.init();
     setTimeout(function () {
       var h = $('#office-hint');
@@ -1397,6 +1583,7 @@
     updateClock();
     setInterval(updateClock, 20000);
     window.__aifoOffice = Office;   // 진단용 (build/verify.mjs)
+    window.__aifoWake = Wake;       // 진단용 (build/verify.mjs)
     var hash = (location.hash || '').replace('#', '');
     var last = Store.data.settings && Store.data.settings.lastTab;
     var start = hash && $('#view-' + hash) ? hash : (last && $('#view-' + last) ? last : 'office');
