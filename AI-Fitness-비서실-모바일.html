@@ -1890,7 +1890,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
       var maxN = 1;
       STATUS.forEach(function (s) { maxN = Math.max(maxN, counts[s.id]); });
       var rowsTop = y + 24 * k, rowH = (bh - 30 * k) / 4;
-      var labelX = x + 15 * k, barX = x + 48 * k, barW = bw * 0.30, countX = barX + barW + 12 * k;
+      var labelX = x + 15 * k, barX = x + 46 * k, barW = bw * 0.235, countX = barX + barW + 9 * k;
       STATUS.forEach(function (s, i) {
         var by = rowsTop + rowH * (i + 0.5);
         ctx.fillStyle = s.color;
@@ -1938,7 +1938,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 
       // VO2max 곡선
       var vTop = y + 58 * k;
-      this.txt('VO₂max', rx0, vTop + 1 * k, fs * 0.64, 'rgba(150,190,255,.85)', 'left', 'middle', 700);
+      this.txt('VO₂max', rx0, vTop + 0.5 * k, fs * 0.64, 'rgba(150,190,255,.85)', 'left', 'middle', 700);
       ctx.strokeStyle = 'rgba(110,168,254,.85)';
       ctx.lineWidth = Math.max(0.9, 1.3 * k);
       ctx.beginPath();
