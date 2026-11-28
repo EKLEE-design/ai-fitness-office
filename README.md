@@ -127,36 +127,34 @@ python3 build/render_preview.py multi
 
 ---
 
-## 6. 검증 결과 (2026-11-28)
+## 6. 검증 결과 (2026-11-28 · 디자인 v3)
 
 | 항목 | 결과 |
 | --- | --- |
 | JS 구문 검사 (`node --check app.js`) | 통과 |
-| 단일 파일판 인라인 무결성(스크립트/스타일 포함) | 통과 |
+| 단일 파일판 인라인 무결성(스크립트·스타일·로고 base64) | 통과 |
 | DOM 실행 검증 — `index.html` (폴더판) | **47/47 통과**, 런타임 오류 0 |
 | DOM 실행 검증 — `AI-Fitness-비서실-모바일.html` (단일판) | **47/47 통과**, 런타임 오류 0 |
-| 3D 사무실 캔버스 드로잉 실행 | 870개 그리기 호출, 예외 없음, 상호작용 요소(비서 6 + 실장 + 회의실 + 현황판) 모두 화면 안 |
+| 3D 사무실 캔버스 드로잉 실행 | 1,738개 그리기 호출, 예외 없음, 상호작용 요소(비서 6 + 실장 + 회의실 + 현황판) 모두 화면 안 |
 | 캐릭터 터치 → 상세 패널 / 현황판 터치 → 보드 이동 | 통과 |
 | 업무 등록·상태 변경·삭제·필터·회의록 생성·후속 업무 등록·메모 CRUD·검색 | 통과 |
 
 검증 항목별 결과: `build/out/verify-results-multi.json`, `verify-results-single.json`
 3D 사무실 렌더 미리보기: `build/out/office-preview-multi.png`, `office-preview-rotated.png`
 
-> 이 검증은 실제 브라우저 대신 DOM 엔진(happy-dom)에서 앱을 실행해 **동작과 좌표**를 확인한 것입니다.
-> 실행 환경에 Chromium이 없어 **실기기 화면 캡처는 하지 못했습니다.** 스마트폰에서 열어
-> 화면 배치를 한 번 확인해 주세요(특히 세로 화면 아이콘·글자 크기).
-
-### GitHub Pages 배포 확인 (2026-11-28)
+### GitHub Pages 배포 확인 (2026-11-28 · v3)
 
 | 확인 항목 | 결과 |
 | --- | --- |
-| Pages 빌드 (`main` / `/`) | `built`, 오류 없음 (배포 커밋 `4ac5cf4`) |
-| `https://eklee-design.github.io/ai-fitness-office/` | **HTTP 200**, `text/html` |
-| `index.html`·`style.css`·`app.js`·`manifest.json`·`sw.js`·아이콘 | 전부 **HTTP 200**, MIME 정상(`application/javascript`, `application/json`, `image/png` 등) |
-| 단일 파일판 URL | **HTTP 200**, `text/html` |
-| 실브라우저 렌더링 | 3D 사무실·현황 보드(대기 4·진행 2·검토 2·완료 2)·5개 탭 정상 표시 |
-| 서비스 워커 | 등록·활성화(scope=`/ai-fitness-office/`), 페이지 제어 중 → 오프라인·앱 설치 가능 |
-| `http://` 접속 | https로 301 리다이렉트(`https_enforced: true`) |
+| Pages 배포 | `success` — 커밋 `f3ff6de` (2026-11-28 21:44 KST) |
+| `https://eklee-design.github.io/ai-fitness-office/` | **HTTP 200**, `text/html`, 배포본 해시가 로컬과 일치(`app.js`·`style.css`·`index.html`·`sw.js`·`manifest.json`) |
+| `index.html`·`style.css`·`app.js`·`manifest.json`·`sw.js`·아이콘 3종·`logo-mascot.png`·단일 파일판 | 전부 **HTTP 200**, MIME 정상(`application/javascript`, `application/json`, `image/png`, `text/css`) |
+| 서비스 워커 | 등록·활성화(scope=`/ai-fitness-office/`), 페이지 제어 중, 캐시 `aifo-cache-v3` |
+| 실브라우저 렌더링 390×844 (모바일) | 밝은 연구실·마스코트 헤더·로열블루 현황판(대기 4·진행 2·검토 2·완료 2)·탭 5개 정상, 콘솔 오류 0 |
+| 탭 전환·캐릭터 터치 시트 | 실제 클릭으로 확인(사무실→지시→현황→회의실, 운동처방 비서 상세 시트) |
+| `http://` 접속 | https로 301 리다이렉트(`https_enforced`) |
+
+캡처: `aifo-v3-live.png`(390×844), `aifo-v3-live-desktop.png`(1920×993)
 
 ---
 
