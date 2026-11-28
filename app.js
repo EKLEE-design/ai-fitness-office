@@ -910,17 +910,17 @@
     /* ---- 바닥 센터 엠블럼 ---- */
     centerEmblem: function () {
       var ctx = this.ctx, S = this.scale;
-      var p = this.project(0, 1.2, 178);
-      var rx = clamp(88 * S, 44, 96), ry = rx * 0.34;
+      var p = this.project(0, 1.2, 214);
+      var rx = clamp(80 * S, 40, 88), ry = rx * 0.34;
       this.ellipse2(p.x, p.y, rx, ry, 0, 'rgba(255,255,255,.9)', 'rgba(0,102,204,.4)', 1.6);
       this.ellipse2(p.x, p.y, rx * 0.86, ry * 0.84, 0, null, 'rgba(14,165,233,.3)', 1);
-      this.txt('AI FITNESS', p.x, p.y - ry * 0.16, clamp(19 * S, 7.5, 11.5), '#0066CC', 'center', 'middle', 800);
-      this.txt('HEALTH SCIENCE LAB', p.x, p.y + ry * 0.52, clamp(11 * S, 4.6, 6.4), 'rgba(37,99,235,.62)', 'center', 'middle', 700);
+      this.txt('AI FITNESS', p.x, p.y - ry * 0.16, clamp(18 * S, 7.5, 11), '#0066CC', 'center', 'middle', 800);
+      this.txt('HEALTH SCIENCE LAB', p.x, p.y + ry * 0.52, clamp(10 * S, 4.6, 6.2), 'rgba(37,99,235,.62)', 'center', 'middle', 700);
       // 원주 틱
       for (var i = 0; i < 16; i++) {
         var a = (i / 16) * Math.PI * 2;
-        var p1 = this.project(Math.cos(a) * 96, 1.1, 178 + Math.sin(a) * 34);
-        var p2 = this.project(Math.cos(a) * 104, 1.1, 178 + Math.sin(a) * 37);
+        var p1 = this.project(Math.cos(a) * 88, 1.1, 214 + Math.sin(a) * 31);
+        var p2 = this.project(Math.cos(a) * 95, 1.1, 214 + Math.sin(a) * 34);
         ctx.strokeStyle = i % 4 === 0 ? 'rgba(0,102,204,.5)' : 'rgba(14,165,233,.22)';
         ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
