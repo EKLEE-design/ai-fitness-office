@@ -1761,8 +1761,8 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
       this.poly(gq, 'rgba(120,220,240,.045)', 'rgba(140,230,250,.16)');
 
       // 좌·우 유리 벽
-      this.glassWall(R.x0 + 3, -40, R.z0 + 4, 0, 214, 'rgba(120,220,240,.05)');
-      this.glassWall(R.x1 - 3, -40, R.z0 + 4, 0, 214, 'rgba(120,220,240,.045)');
+      this.glassWall(R.x0 + 3, -168, R.z0 + 4, 0, 208, 'rgba(120,220,240,.075)');
+      this.glassWall(R.x1 - 3, -168, R.z0 + 4, 0, 208, 'rgba(120,220,240,.07)');
 
       // 워크스테이션 사이 유리 칸막이
       this.glassWallX(R.x0, -196, -139, 43, 120, 'rgba(150,230,250,.05)');
@@ -1790,7 +1790,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
     glassWall: function (fixedX, zA, zB, y0, y1, fill) {
       var A = this.project(fixedX, y0, zB), B = this.project(fixedX, y0, zA),
         C = this.project(fixedX, y1, zA), D = this.project(fixedX, y1, zB);
-      this.poly([A, B, C, D], fill, 'rgba(150,235,255,.22)');
+      this.poly([A, B, C, D], fill, 'rgba(150,235,255,.3)');
       // 기둥
       for (var z = zA; z <= zB; z += 118) {
         var p0 = this.project(fixedX, y0, z), p1 = this.project(fixedX, y1, z);
@@ -1798,7 +1798,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
       }
       // 상단 레일
       var r0 = this.project(fixedX, y1, zA), r1 = this.project(fixedX, y1, zB);
-      this.line2(r0.x, r0.y, r1.x, r1.y, 'rgba(170,240,255,.22)', 1.4);
+      this.line2(r0.x, r0.y, r1.x, r1.y, 'rgba(170,240,255,.32)', 1.6);
       // 유리 반사
       var g0 = this.project(fixedX, y1 * 0.55, zB * 0.35 + zA * 0.65);
       var g1 = this.project(fixedX, y0 + (y1 - y0) * 0.15, zB * 0.35 + zA * 0.65);
