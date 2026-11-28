@@ -1,5 +1,8 @@
 # 🏢 AI Fitness 비서실 — 모바일 웹앱
 
+> **🔗 바로 열기: https://eklee-design.github.io/ai-fitness-office/**
+> (GitHub Pages 배포판, 2026-11-28 · 저장소: https://github.com/EKLEE-design/ai-fitness-office)
+
 6개 전문 비서와 함께 일하는 **AI Fitness 비서실**을 스마트폰에서 직접 눌러 쓸 수 있도록 만든
 오프라인 동작 웹앱입니다. 서버·외부 라이브러리·CDN을 쓰지 않습니다.
 
@@ -50,16 +53,17 @@ python3 -m http.server 8000
 
 ### ③ 무료 정적 호스팅 (앱처럼 설치)
 
-PWA 설치(서비스 워커·오프라인 캐시·앱 아이콘)는 **https 주소**에서만 완전히 동작합니다.
-무료 방법 예시(모두 계정만 있으면 무료):
+이 저장소는 **이미 GitHub Pages에 배포되어 있습니다.**
 
-- **GitHub Pages** — 새 저장소에 이 폴더의 파일을 올리고 Settings → Pages → Branch: main → `/root` 저장 → `https://<아이디>.github.io/<저장소>/`
-- **Netlify Drop** — `app.netlify.com/drop` 에 폴더를 끌어다 놓으면 즉시 주소 생성
-- **Cloudflare Pages**, **Vercel** 도 같은 방식
+- 앱 주소: **https://eklee-design.github.io/ai-fitness-office/**
+- 단일 파일판: https://eklee-design.github.io/ai-fitness-office/AI-Fitness-비서실-모바일.html
+- 배포 방식: 저장소 `main` 브랜치 → Settings → Pages → `Deploy from a branch` / `main` / `/(root)`
+
+다른 무료 호스팅(Netlify Drop, Cloudflare Pages, Vercel)으로도 올릴 수 있습니다.
+PWA 설치(서비스 워커·오프라인 캐시·앱 아이콘)는 **https 주소**에서만 완전히 동작합니다.
 
 > ⚠️ 호스팅에 올리면 `index.html` 자체는 **공개 주소**가 됩니다(앱 안의 업무·메모 데이터는
 > 각 기기 브라우저에만 저장되므로 서버로 가지 않습니다). 공개되면 안 되는 내용은 앱에 넣지 마세요.
-> 이 폴더를 대신 배포해 드리지는 않았습니다 — 원하실 때 위 방법으로 직접 올리시면 됩니다.
 
 ### ④ 갤럭시 홈 화면에 추가
 
@@ -137,6 +141,18 @@ python3 build/render_preview.py multi
 > 이 검증은 실제 브라우저 대신 DOM 엔진(happy-dom)에서 앱을 실행해 **동작과 좌표**를 확인한 것입니다.
 > 실행 환경에 Chromium이 없어 **실기기 화면 캡처는 하지 못했습니다.** 스마트폰에서 열어
 > 화면 배치를 한 번 확인해 주세요(특히 세로 화면 아이콘·글자 크기).
+
+### GitHub Pages 배포 확인 (2026-11-28)
+
+| 확인 항목 | 결과 |
+| --- | --- |
+| Pages 빌드 (`main` / `/`) | `built`, 오류 없음 (배포 커밋 `4ac5cf4`) |
+| `https://eklee-design.github.io/ai-fitness-office/` | **HTTP 200**, `text/html` |
+| `index.html`·`style.css`·`app.js`·`manifest.json`·`sw.js`·아이콘 | 전부 **HTTP 200**, MIME 정상(`application/javascript`, `application/json`, `image/png` 등) |
+| 단일 파일판 URL | **HTTP 200**, `text/html` |
+| 실브라우저 렌더링 | 3D 사무실·현황 보드(대기 4·진행 2·검토 2·완료 2)·5개 탭 정상 표시 |
+| 서비스 워커 | 등록·활성화(scope=`/ai-fitness-office/`), 페이지 제어 중 → 오프라인·앱 설치 가능 |
+| `http://` 접속 | https로 301 리다이렉트(`https_enforced: true`) |
 
 ---
 
