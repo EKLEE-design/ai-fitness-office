@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
-<meta name="theme-color" content="#060A14">
-<meta name="description" content="AI Fitness 비서실 — 사이언스 랩 3D 가상 사무실, 업무 지시, 현황 보드, 회의실, 메모를 한 화면에서.">
+<meta name="theme-color" content="#F4F8FF">
+<meta name="description" content="AI FITNESS 비서실 — 밝은 사이언스 랩 3D 가상 사무실, 업무 지시, 현황 보드, 회의실, 메모를 한 화면에서.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="AI Fitness">
-<title>AI Fitness 비서실</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AI FITNESS">
+<title>AI FITNESS 비서실</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=3be83a6f">
+<link rel="stylesheet" href="style.css?v=acc919c9">
 </head>
 <body>
 <div class="app">
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark">🧬</div>
+      <div class="brand-mark"><img src="logo-mascot.png" alt="AI FITNESS 마스코트" width="76" height="76"></div>
       <div class="brand-txt">
-        <h1>AI Fitness 비서실<span class="brand-live"><i></i>LAB</span></h1>
-        <p>6개 전문 비서 · <span id="clock">--:--</span> 기준</p>
+        <h1>AI FITNESS</h1>
+        <p>비서실 · 6개 전문 비서</p>
       </div>
     </div>
     <button class="hdr-btn" id="btn-office-info" aria-label="비서실 소개">ℹ︎</button>
@@ -38,6 +38,7 @@
     </span>
     <span class="lab-chip"><b id="lab-doing">0</b>진행</span>
     <span class="lab-chip"><b id="lab-review">0</b>검토</span>
+    <span class="lab-chip lab-clock"><b id="clock">--:--</b>KST</span>
   </div>
 
   <main id="views">
@@ -59,18 +60,18 @@
         <div class="office-hint" id="office-hint">드래그하여 회전 · 두 손가락으로 확대 · 캐릭터 터치</div>
         <div class="office-bottom">
           <div class="statstrip">
-            <button class="stat" data-open-stat="wait"><b id="st-wait" style="color:#8b98b8">0</b><span>대기</span></button>
-            <button class="stat" data-open-stat="doing"><b id="st-doing" style="color:#4aa8ff">0</b><span>진행 중</span></button>
-            <button class="stat" data-open-stat="review"><b id="st-review" style="color:#ffc24b">0</b><span>검토 중</span></button>
-            <button class="stat" data-open-stat="done"><b id="st-done" style="color:#3ddc97">0</b><span>완료</span></button>
+            <button class="stat" data-open-stat="wait"><b id="st-wait" style="color:#7C8AA0">0</b><span>대기</span></button>
+            <button class="stat" data-open-stat="doing"><b id="st-doing" style="color:#0284C7">0</b><span>진행 중</span></button>
+            <button class="stat" data-open-stat="review"><b id="st-review" style="color:#D97706">0</b><span>검토 중</span></button>
+            <button class="stat" data-open-stat="done"><b id="st-done" style="color:#16A34A">0</b><span>완료</span></button>
           </div>
           <div class="rolebar">
-            <button class="rolechip" data-open-role="wod"><span class="av" style="--c:#35d0ba33">🏋️</span><span>운동처방</span></button>
-            <button class="rolechip" data-open-role="adm"><span class="av" style="--c:#6ea8fe33">📋</span><span>행정지원</span></button>
-            <button class="rolechip" data-open-role="dat"><span class="av" style="--c:#b98cff33">📊</span><span>데이터</span></button>
-            <button class="rolechip" data-open-role="res"><span class="av" style="--c:#ffb45433">📚</span><span>학술연구</span></button>
-            <button class="rolechip" data-open-role="spc"><span class="av" style="--c:#ff7eb633">🚀</span><span>우주체력</span></button>
-            <button class="rolechip" data-open-role="aix"><span class="av" style="--c:#7ef0a233">🤖</span><span>AI혁신</span></button>
+            <button class="rolechip" data-open-role="wod"><span class="av" style="--c:#0D94881F">🏋️</span><span>운동처방</span></button>
+            <button class="rolechip" data-open-role="adm"><span class="av" style="--c:#2563EB1F">📋</span><span>행정지원</span></button>
+            <button class="rolechip" data-open-role="dat"><span class="av" style="--c:#7C3AED1F">📊</span><span>데이터</span></button>
+            <button class="rolechip" data-open-role="res"><span class="av" style="--c:#D977061F">📚</span><span>학술연구</span></button>
+            <button class="rolechip" data-open-role="spc"><span class="av" style="--c:#DB27771F">🚀</span><span>우주체력</span></button>
+            <button class="rolechip" data-open-role="aix"><span class="av" style="--c:#16A34A1F">🤖</span><span>AI혁신</span></button>
           </div>
         </div>
       </div>
@@ -102,9 +103,9 @@
         <div class="field">
           <label>우선순위</label>
           <div class="seg" id="priority-seg">
-            <button data-p="urgent"><span class="d" style="background:#ff5d73"></span>긴급</button>
-            <button data-p="high"><span class="d" style="background:#ffb454"></span>높음</button>
-            <button data-p="normal" class="on"><span class="d" style="background:#6ea8fe"></span>보통</button>
+            <button data-p="urgent"><span class="d" style="background:#E11D48"></span>긴급</button>
+            <button data-p="high"><span class="d" style="background:#D97706"></span>높음</button>
+            <button data-p="normal" class="on"><span class="d" style="background:#0066CC"></span>보통</button>
           </div>
         </div>
 
@@ -133,10 +134,10 @@
       </div>
 
       <div class="summary" id="sum-cards">
-        <button class="sumcard" data-st="wait" style="--sc:#8b98b8"><b id="sum-wait">0</b><span>대기</span></button>
-        <button class="sumcard" data-st="doing" style="--sc:#4aa8ff"><b id="sum-doing" style="color:#4aa8ff">0</b><span>진행 중</span></button>
-        <button class="sumcard" data-st="review" style="--sc:#ffc24b"><b id="sum-review" style="color:#ffc24b">0</b><span>검토 중</span></button>
-        <button class="sumcard" data-st="done" style="--sc:#3ddc97"><b id="sum-done" style="color:#3ddc97">0</b><span>완료</span></button>
+        <button class="sumcard" data-st="wait" style="--sc:#7C8AA0"><b id="sum-wait">0</b><span>대기</span></button>
+        <button class="sumcard" data-st="doing" style="--sc:#0284C7"><b id="sum-doing" style="color:#0284C7">0</b><span>진행 중</span></button>
+        <button class="sumcard" data-st="review" style="--sc:#D97706"><b id="sum-review" style="color:#D97706">0</b><span>검토 중</span></button>
+        <button class="sumcard" data-st="done" style="--sc:#16A34A"><b id="sum-done" style="color:#16A34A">0</b><span>완료</span></button>
       </div>
 
       <div class="chips" id="board-role-filter" style="margin-bottom:12px">
@@ -210,7 +211,7 @@
 
       <div id="memo-list"></div>
 
-      <div id="storage-warn" class="hintbox" style="display:none;margin-top:10px;border-color:rgba(255,93,115,.3);background:rgba(255,93,115,.08)">
+      <div id="storage-warn" class="hintbox" style="display:none;margin-top:10px;border-color:rgba(225,29,72,.28);background:rgba(225,29,72,.06)">
         이 브라우저에서는 자동 저장이 제한됩니다. <b>JSON 내보내기</b>로 백업해 주세요.
       </div>
 
@@ -240,6 +241,6 @@
 </div>
 <div id="toast"></div>
 
-<script src="app.js?v=3be83a6f"></script>
+<script src="app.js?v=acc919c9"></script>
 </body>
 </html>

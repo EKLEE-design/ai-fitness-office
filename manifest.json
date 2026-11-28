@@ -1,7 +1,7 @@
 {
-  "name": "AI Fitness 비서실",
-  "short_name": "AI Fitness",
-  "description": "3D 가상 사무실에서 6개 전문 비서에게 업무를 지시하고, 현황·회의록·메모를 관리하는 AI Fitness 비서실 앱",
+  "name": "AI FITNESS 비서실",
+  "short_name": "AI FITNESS",
+  "description": "3D 가상 사무실에서 6개 전문 비서에게 업무를 지시하고, 현황·회의록·메모를 관리하는 AI FITNESS 비서실 앱",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -10,16 +10,10 @@
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui", "browser"],
   "orientation": "any",
-  "background_color": "#0b1220",
-  "theme_color": "#0b1220",
+  "background_color": "#F4F8FF",
+  "theme_color": "#FFFFFF",
   "categories": ["productivity", "business"],
   "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
     {
       "src": "icon-192.png",
       "sizes": "192x192",
