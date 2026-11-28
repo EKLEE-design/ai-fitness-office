@@ -171,9 +171,9 @@
           due: '', repeat: '매일 09:00 / 15:00', createdAt: iso(2600), updatedAt: iso(90)
         },
         {
-          id: 't_seed_03', title: '제39차 건운사 세미나(11.29) 등록·현장 접수 확인', roles: ['wod'], priority: 'urgent', status: 'review',
-          detail: '현장등록 온라인 접수가 11.29(일) 17:00까지 열려 있습니다(회원 60,000원·비회원 70,000원). 참석 여부와 준비물 확인 후 일정 등록이 필요합니다.',
-          due: '2026-11-29', repeat: '', createdAt: iso(1500), updatedAt: iso(120)
+          id: 't_seed_03', title: '월간 사업 성과지표 보고서', roles: ['dat', 'adm'], priority: 'urgent', status: 'review',
+          detail: '이번 달 체력측정·인증 실적과 성과지표를 집계하고, 전월 대비 증감과 원인 분석을 표로 정리해 보고서를 작성합니다.',
+          due: '', repeat: '매월 말일 15:00', createdAt: iso(1500), updatedAt: iso(120)
         },
         {
           id: 't_seed_04', title: 'AI Fitness 비서실 모바일 웹앱 검토', roles: ['aix'], priority: 'high', status: 'review',
@@ -206,9 +206,9 @@
           due: '', repeat: '매주 금 09:00', createdAt: iso(2600), updatedAt: iso(2100)
         },
         {
-          id: 't_seed_10', title: '12월 1일 KTX 일정 캘린더 등록 확인', roles: ['adm'], priority: 'normal', status: 'wait',
-          detail: '12.01(화) KTX 승차권 일정이 기기 캘린더에 등록되어 있는지 확인하고, 출발 시각 기준 이동 계획을 함께 정리합니다.',
-          due: '2026-12-01', repeat: '', createdAt: iso(1800), updatedAt: iso(1800)
+          id: 't_seed_10', title: '차주 출장 일정 및 회의 준비', roles: ['adm'], priority: 'normal', status: 'wait',
+          detail: '차주 출장 일정과 회의 안건을 정리하고, 이동 시간을 고려한 준비물·자료 목록을 확인합니다.',
+          due: '', repeat: '매주 금 15:00', createdAt: iso(1800), updatedAt: iso(1800)
         }
       ],
       meetings: [],
