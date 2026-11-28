@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=10e4865e">
+<link rel="stylesheet" href="style.css?v=ccf50db4">
 </head>
 <body>
 <div class="app">
@@ -44,27 +44,43 @@
   <main id="views">
     <!-- ============ 1. 3D 사무실 ============ -->
     <section class="view active" id="view-office">
-      <div class="office-stage">
-        <canvas id="office-canvas" role="img" aria-label="3D 가상 사무실 — 비서실장 데스크, 6개 전문 비서 워크스테이션, 중앙 회의실, 업무 현황판"></canvas>
-        <div class="office-top">
-          <div class="office-title">
-            <b>3D 가상 사무실</b>
-            <span>비서를 눌러 보세요</span>
+      <div class="office-stage" id="office-stage">
+        <div class="scene-viewport" id="scene-viewport">
+          <div class="scene-bg" aria-hidden="true"></div>
+          <div class="scene-cam" id="scene-cam">
+            <div class="scene-box" id="scene-box" role="img"
+                 aria-label="AI FITNESS 3D 가상 사무실 — AI 참모총장과 6개 전문 비서 데스크, 중앙 홀로그램 회의실, 실시간 업무 현황 전광판">
+              <!-- 상단 대형 홀로그램 전광판 = 업무 현황 -->
+              <div class="hud-board" id="hud-board" role="group" aria-label="업무 현황 전광판">
+                <button class="hb-head" data-hot="board"><span class="hb-dot"></span><b>업무 현황</b><i>LIVE</i><span class="hb-go">›</span></button>
+                <button class="hb-row" data-open-stat="wait"><span class="hb-l"><i style="background:#A3B4C9"></i>대기</span><b id="hb-wait">0</b><span class="hb-bar"><em style="background:#A3B4C9"></em></span></button>
+                <button class="hb-row" data-open-stat="doing"><span class="hb-l"><i style="background:#38BDF8"></i>진행 중</span><b id="hb-doing">0</b><span class="hb-bar"><em style="background:#38BDF8"></em></span></button>
+                <button class="hb-row" data-open-stat="review"><span class="hb-l"><i style="background:#FBBF24"></i>검토 중</span><b id="hb-review">0</b><span class="hb-bar"><em style="background:#FBBF24"></em></span></button>
+                <button class="hb-row" data-open-stat="done"><span class="hb-l"><i style="background:#4ADE80"></i>완료</span><b id="hb-done">0</b><span class="hb-bar"><em style="background:#4ADE80"></em></span></button>
+              </div>
+
+              <!-- 비서 자리 핫스팟 -->
+              <button class="hot" data-hot="director" style="--x:46%;--y:28.4%;--c:#2563EB;--cr:rgba(37,99,235,.22)"><span class="hot-d"></span>AI 비서실장</button>
+              <button class="hot" data-hot="wod" style="--x:16%;--y:34.5%;--c:#0D9488;--cr:rgba(13,148,136,.22)"><span class="hot-d"></span>운동처방</button>
+              <button class="hot" data-hot="adm" style="--x:80.5%;--y:35.5%;--c:#2563EB;--cr:rgba(37,99,235,.22)"><span class="hot-d"></span>행정지원</button>
+              <button class="hot" data-hot="dat" style="--x:12%;--y:49.5%;--c:#7C3AED;--cr:rgba(124,58,237,.22)"><span class="hot-d"></span>데이터</button>
+              <button class="hot" data-hot="res" style="--x:86%;--y:50.5%;--c:#D97706;--cr:rgba(217,119,6,.22)"><span class="hot-d"></span>학술연구</button>
+              <button class="hot" data-hot="meeting" style="--x:50%;--y:69%;--c:#0EA5E9;--cr:rgba(14,165,233,.22)"><span class="hot-d"></span>중앙 회의실</button>
+              <button class="hot" data-hot="spc" style="--x:59%;--y:72.5%;--c:#DB2777;--cr:rgba(219,39,119,.22)"><span class="hot-d"></span>우주체력</button>
+              <button class="hot" data-hot="aix" style="--x:65%;--y:81%;--c:#16A34A;--cr:rgba(22,163,74,.22)"><span class="hot-d"></span>AI 혁신</button>
+            </div>
           </div>
+        </div>
+
+        <div class="office-top">
           <div class="office-tools">
             <button class="otool" id="o-zoom-out" aria-label="축소">−</button>
             <button class="otool" id="o-zoom-in" aria-label="확대">＋</button>
             <button class="otool" id="o-reset" aria-label="시점 초기화">⟲</button>
           </div>
         </div>
-        <div class="office-hint" id="office-hint">드래그하여 회전 · 두 손가락으로 확대 · 캐릭터 터치</div>
-        <div class="office-bottom">
-          <div class="statstrip">
-            <button class="stat" data-open-stat="wait"><b id="st-wait" style="color:#7C8AA0">0</b><span>대기</span></button>
-            <button class="stat" data-open-stat="doing"><b id="st-doing" style="color:#0284C7">0</b><span>진행 중</span></button>
-            <button class="stat" data-open-stat="review"><b id="st-review" style="color:#D97706">0</b><span>검토 중</span></button>
-            <button class="stat" data-open-stat="done"><b id="st-done" style="color:#16A34A">0</b><span>완료</span></button>
-          </div>
+        <div class="office-hint" id="office-hint">드래그 이동 · 두 손가락 확대 · 핀을 눌러 비서 보기</div>
+        <div class="office-dock">
           <div class="rolebar">
             <button class="rolechip" data-open-role="wod"><span class="av" style="--c:#0D94881F">🏋️</span><span>운동처방</span></button>
             <button class="rolechip" data-open-role="adm"><span class="av" style="--c:#2563EB1F">📋</span><span>행정지원</span></button>
@@ -241,6 +257,6 @@
 </div>
 <div id="toast"></div>
 
-<script src="app.js?v=10e4865e"></script>
+<script src="app.js?v=ccf50db4"></script>
 </body>
 </html>

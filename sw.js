@@ -1,5 +1,5 @@
-/* AI FITNESS 비서실 — 서비스 워커 (오프라인 캐시 · 디자인 v3 밝은 테마) */
-var CACHE = 'aifo-cache-v3';
+/* AI FITNESS 비서실 — 서비스 워커 (오프라인 캐시 · v4 3D 일러스트 씬) */
+var CACHE = 'aifo-cache-v4';
 var ASSETS = [
   './',
   './index.html',
@@ -9,7 +9,9 @@ var ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './icon-512-maskable.png',
-  './logo-mascot.png'
+  './logo-mascot.png',
+  './office-scene.webp',
+  './office-scene.jpg'
 ];
 
 self.addEventListener('install', function (e) {
