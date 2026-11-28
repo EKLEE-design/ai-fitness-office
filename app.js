@@ -443,9 +443,12 @@
         if (hint && hint.style.opacity !== '0') hint.style.opacity = '0';
       }
 
+      var captured = false;
+
       vp.addEventListener('pointerdown', function (e) {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
-        try { if (vp.setPointerCapture) vp.setPointerCapture(e.pointerId); } catch (err) { }
+        /* 캡처는 실제로 끌기 시작한 뒤에 건다 — 미리 걸면 핫스팟 클릭이 뷰포트로 흡수된다 */
+        captured = false;
         ptrs[e.pointerId] = pos(e);
         var n = Object.keys(ptrs).length;
         if (n === 1) {
@@ -469,6 +472,10 @@
           var dx = e.clientX - start.x, dy = e.clientY - start.y;
           self.moved = Math.max(self.moved, Math.abs(dx) + Math.abs(dy));
           if (self.moved > 3) killHint();
+          if (self.moved > 4 && !captured) {
+            captured = true;
+            try { if (vp.setPointerCapture) vp.setPointerCapture(e.pointerId); } catch (err) { }
+          }
           var lim = self.limits();
           self.tx = rubber(start.tx + dx, lim.x);
           self.ty = rubber(start.ty + dy, lim.y);
@@ -491,6 +498,7 @@
         if (ptrs[e.pointerId]) delete ptrs[e.pointerId];
         if (Object.keys(ptrs).length === 0) {
           self.dragging = false;
+          captured = false;
           vp.classList.remove('dragging');
           lastDist = 0;
           self.apply(true);     // 러버밴드 복귀
@@ -501,7 +509,7 @@
         }
       }
       vp.addEventListener('pointerup', end);
-      vp.addEventListener('pointercancel', function (e) { delete ptrs[e.pointerId]; self.dragging = false; vp.classList.remove('dragging'); lastDist = 0; self.apply(true); });
+      vp.addEventListener('pointercancel', function (e) { delete ptrs[e.pointerId]; self.dragging = false; captured = false; vp.classList.remove('dragging'); lastDist = 0; self.apply(true); });
 
       vp.addEventListener('wheel', function (e) {
         if (!e.ctrlKey && Math.abs(e.deltaY) < 1) return;
