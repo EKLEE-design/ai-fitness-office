@@ -335,6 +335,7 @@
         new ResizeObserver(function () { self.resize(); }).observe(this.canvas.parentNode);
       }
       this.resize();
+      this.zoom = this.baseZoom();
       this.loop = function (ts) {
         self.raf = requestAnimationFrame(self.loop);
         if (document.hidden) return;
@@ -392,6 +393,8 @@
       if (!cur.w || !maxH) return 0.4;
       return Math.min(this.w * 0.97 / cur.w, this.h * 0.92 / maxH);
     },
+
+    baseZoom: function () { return (this.w && this.w < 480) ? 1.2 : 1.02; },
 
     requestDraw: function () {
       if (!this.ctx) return;
@@ -1652,7 +1655,7 @@
     },
 
     reset: function () {
-      this.yaw = -0.24; this.elev = 0.68; this.zoom = 1.02;
+      this.yaw = -0.24; this.elev = 0.68; this.zoom = this.baseZoom();
       this.selected = null;
       this.resize();
       toast('시점을 초기화했습니다.');
