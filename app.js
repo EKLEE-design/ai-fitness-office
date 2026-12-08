@@ -133,6 +133,18 @@
         '현장 사용자 UX와 도입 효과(시간·오류율) 측정'
       ],
       quick: ['반복 업무 자동화 후보 5건 도출', 'AI 운동처방시스템 요구사항 정의서 작성', '무료 도구 기반 대체안 비교표 작성']
+    },
+    {
+      id: 'evt', no: '⑦', name: '대외이벤트 비서', short: '이벤트', emoji: '🎪', color: '#0891B2',
+      tag: '공공기관 이벤트 · 자동 응모 · 퀴즈 대리 · 사전 승인',
+      profile: '매일 오전 10시 공공기관 이벤트를 확인하고, 이름·연락처만 있으면 응모되는 이벤트는 자동으로 응모합니다. 퀴즈형 이벤트는 근거를 찾아 대신 풀어 응모하고, 주민번호·계좌처럼 추가 정보가 필요하면 응모 전에 사전 승인을 받습니다.',
+      duties: [
+        '매일 오전 10:00 공공기관 이벤트 확인·정리(마감·자격·경품)',
+        '이름·연락처 전용 이벤트 자동 응모',
+        '퀴즈형 이벤트 정답 조사·대리 풀이',
+        '추가 정보(주민번호·계좌·주소 등) 필요 시 응모 전 사전 승인 요청'
+      ],
+      quick: ['오늘 공공기관 이벤트 확인해줘', '이름·연락처로 응모되는 이벤트 응모해줘', '이번 주 퀴즈 이벤트 정답 찾아 응모해줘']
     }
   ];
   var ROLE_MAP = {};
@@ -763,10 +775,10 @@
       '<div class="ch-head">' +
       '<div class="ch-av" style="--c1:#E3EEFB;--c2:#BFD9F5">🧑‍💼</div>' +
       '<div><h3>AI 비서실장 데스크</h3>' +
-      '<div class="tagline">6개 전문 비서 총괄 · 업무 배분 · 결과 통합</div>' +
+      '<div class="tagline">' + ROLES.length + '개 전문 부서 총괄 · 업무 배분 · 결과 통합</div>' +
       '<div class="stat-line">등록 업무 ' + total + '건 · 완료 ' + c.done + '건</div></div></div>' +
       '<div class="kvlist">' +
-      '<div class="kv"><div class="k">운영 방식</div><div class="v">6개 전문 역할의 관점과 기준에 맞춰 업무를 배분하고, 복합 업무는 여러 관점에서 검토해 통합 보고합니다.</div></div>' +
+      '<div class="kv"><div class="k">운영 방식</div><div class="v">' + ROLES.length + '개 전문 역할의 관점과 기준에 맞춰 업무를 배분하고, 복합 업무는 여러 관점에서 검토해 통합 보고합니다.</div></div>' +
       '<div class="kv"><div class="k">진행 구분</div><div class="v">대기 / 진행 중 / 검토 중 / 완료 4단계로 관리합니다.</div></div>' +
       '<div class="kv"><div class="k">보고 원칙</div><div class="v">결론 우선 · 출처와 발표일·원문 링크 포함 · 사실/분석/제안 구분 · 확인 불가 항목 명시</div></div>' +
       '<div class="kv"><div class="k">승인 필요</div><div class="v">전화·예약·결제·외부 메시지 발송은 사전 승인 후 진행합니다.</div></div>' +
@@ -774,7 +786,7 @@
       '<div class="quickgrid">' +
       '<button data-go="order"><span class="k">01</span>새 업무 지시하기</button>' +
       '<button data-go="board"><span class="k">02</span>업무 현황 보기 (대기 ' + c.wait + ' · 진행 ' + c.doing + ' · 검토 ' + c.review + ' · 완료 ' + c.done + ')</button>' +
-      '<button data-go="meeting"><span class="k">03</span>회의실에서 6개 관점 검토 받기</button>' +
+      '<button data-go="meeting"><span class="k">03</span>회의실에서 ' + ROLES.length + '개 관점 검토 받기</button>' +
       '</div>';
     openSheet(html);
     $$('#sheet-body [data-go]').forEach(function (b) {
@@ -814,6 +826,10 @@
         return '<button data-quick="' + i + '"><span class="k">0' + (i + 1) + '</span>' + esc(q) + '</button>';
       }).join('') +
       '</div>' +
+      (r.id === 'evt'
+        ? '<div class="sec-head" style="margin:14px 2px 8px"><h2><span class="bar" style="background:' + r.color + '"></span>공공기관 이벤트 보드</h2></div>' +
+          eventCTAHTML('role-evt')
+        : '') +
       '<div class="row" style="margin-top:12px">' +
       '<button class="btn primary block" id="role-order">이 비서에게 업무 지시</button>' +
       '</div>';
@@ -834,6 +850,74 @@
     $('#role-order').addEventListener('click', function () {
       closeSheet(); switchTab('order'); setOrderRoles([r.id]);
     });
+    if (r.id === 'evt') bindEventCTA('role-evt');
+  }
+
+  /* ---------------------------------------------------------
+     5.5 공공기관 이벤트 보드 (피클 미니앱 연결)
+       · 대외이벤트지원팀 전용 화면 — 미니앱 딥링크 + 피클 지시문 복사
+       · 외부 브라우저에서는 딥링크가 열리지 않을 수 있어 안내 문구를 함께 둔다
+  --------------------------------------------------------- */
+  var EVENT_APP_ID = '6dd925aa-139d-4ad3-8f49-454ec5ff3404';
+  var EVENT_APP_URL = 'pickle://mini-app?id=' + EVENT_APP_ID;
+
+  function eventPromptText() {
+    return [
+      '[AI Fitness 비서실 — 공공기관 이벤트 보드]',
+      '■ 요청: 공공기관 이벤트 보드 미니앱을 열어 주세요.',
+      '■ 미니앱 ID: ' + EVENT_APP_ID,
+      '',
+      '■ 할 일',
+      '1) 매일 오전 10:00 공공기관 이벤트를 확인해 마감·자격·경품 기준으로 정리',
+      '2) 이름·연락처만 요구하는 이벤트는 자동 응모',
+      '3) 퀴즈형 이벤트는 공식 자료로 정답을 확인해 대리 응모',
+      '4) 주민번호·계좌·주소 등 추가 정보가 필요하면 응모 전에 사전 승인 요청',
+      '',
+      '■ 보고: 응모 결과(당첨·미당첨·마감)와 다음 마감 일정을 표로 정리',
+      '■ 유의: 개인정보는 이름·연락처까지만 사용하고, 그 이상은 승인 후 진행'
+    ].join('\n');
+  }
+
+  function eventCTAHTML(prefix) {
+    return '' +
+      '<div class="evtbox">' +
+      '<a class="btn primary block" id="' + prefix + '-open" href="' + EVENT_APP_URL + '">🎪 공공기관 이벤트 보드 열기</a>' +
+      '<p class="tiny dim" style="margin-top:8px;line-height:1.6">이 버튼은 <b>피클 앱에서</b> 열립니다. 휴대폰에 피클 앱이 있는 상태로 눌러 주세요. PC 브라우저나 다른 앱에서는 열리지 않을 수 있습니다.</p>' +
+      '<button class="btn sm block" id="' + prefix + '-copy" style="margin-top:8px">📋 피클 지시문 복사</button>' +
+      '</div>';
+  }
+
+  function bindEventCTA(prefix) {
+    var copyBtn = $('#' + prefix + '-copy');
+    if (!copyBtn) return;
+    copyBtn.addEventListener('click', function () {
+      var txt = eventPromptText();
+      copyText(txt).then(function (ok) {
+        if (ok) toast('이벤트 보드 지시문을 복사했습니다. 피클 채팅창에 붙여넣어 주세요.');
+        else showCopySheet(txt, '피클 지시문 복사 — 공공기관 이벤트 보드');
+      });
+    });
+  }
+
+  function openEventSheet() {
+    var r = ROLE_MAP.evt;
+    var html = '' +
+      '<div class="sheet-grab"></div>' +
+      '<button class="sheet-close" id="sheet-x">✕</button>' +
+      '<div class="ch-head">' +
+      '<div class="ch-av" style="--c1:#D6F3FA;--c2:#A7E3F2">🎪</div>' +
+      '<div><h3>공공기관 이벤트 보드</h3>' +
+      '<div class="tagline">대외이벤트지원팀 · 매일 오전 10:00 확인</div>' +
+      '<div class="stat-line">피클 미니앱 · 자동 응모 · 퀴즈 대리</div></div></div>' +
+      '<div class="kvlist">' +
+      r.duties.map(function (d) {
+        return '<div class="kv"><div class="k">담당</div><div class="v">' + esc(d) + '</div></div>';
+      }).join('') +
+      '</div>' +
+      '<div style="margin-top:12px">' + eventCTAHTML('evt-sheet') + '</div>' +
+      '<div class="hintbox" style="margin-top:12px">주민번호·계좌·주소처럼 이름·연락처 외의 정보가 필요한 이벤트는 <b>응모 전에 사전 승인</b>을 요청합니다. 응모 결과는 현황 보드에 결과표로 남깁니다.</div>';
+    openSheet(html);
+    bindEventCTA('evt-sheet');
   }
 
   /* ---------------------------------------------------------
@@ -844,7 +928,7 @@
     if (!box) return;
     var allOn = state.orderRoles.length === ROLES.length;
     var html = '<button class="asg all' + (allOn ? ' on' : '') + '" data-asg="all">' +
-      '<span class="av" style="--c:#2b3f58">🏢</span>전체 6개 비서 (복합 검토)</button>';
+      '<span class="av" style="--c:#2b3f58">🏢</span>전체 ' + ROLES.length + '개 비서 (복합 검토)</button>';
     html += ROLES.map(function (r) {
       var on = state.orderRoles.indexOf(r.id) >= 0;
       return '<button class="asg' + (on ? ' on' : '') + '" data-asg="' + r.id + '">' +
@@ -878,7 +962,7 @@
     var el = $('#asg-summary');
     if (!el) return;
     if (!state.orderRoles.length) { el.textContent = '아직 선택하지 않았습니다 (전체·복합 또는 개별 비서 선택)'; return; }
-    if (state.orderRoles.length === ROLES.length) { el.textContent = '전체 6개 비서 — 복합 검토'; return; }
+    if (state.orderRoles.length === ROLES.length) { el.textContent = '전체 ' + ROLES.length + '개 비서 — 복합 검토'; return; }
     el.textContent = state.orderRoles.map(function (id) { return ROLE_MAP[id].short; }).join(' · ') +
       (state.orderRoles.length > 1 ? ' (복합)' : '');
   }
@@ -1188,6 +1272,17 @@
       ],
       extra: '자동화 이후에도 담당자가 결과를 확인하는 체크리스트를 남겨, 오류가 조용히 누적되지 않도록 하겠습니다.',
       action: '자동화·검증 절차 설계안 작성'
+    },
+    evt: {
+      base: '대외 이벤트는 응모 자격·1인 1회 제한·요구하는 개인정보 범위를 먼저 확인해야 합니다. 이름·연락처만 요구하는 이벤트는 응모 범위에 들어가지만, 주민번호·계좌·주소처럼 그 이상의 정보를 요구하면 응모를 멈추고 먼저 승인을 받아야 합니다.',
+      keyed: [
+        { k: ['응모', '이벤트', '공모', '경품'], s: '기관별로 1인 1회 제한이 흔하므로 응모 이력(기관·이벤트명·일시·결과)을 표로 남겨 중복 응모로 인한 자격 상실을 막겠습니다.' },
+        { k: ['퀴즈', '정답', '문제'], s: '퀴즈형 이벤트는 공고문·안내 페이지 같은 공식 자료를 근거로 정답을 확인하고, 근거 링크를 함께 남기겠습니다.' },
+        { k: ['개인정보', '연락처', '주민', '보안', '유출'], s: '응모에 쓰는 개인정보는 이름·연락처로 한정하고, 그 이상이 필요한 이벤트는 사전 승인 항목으로 분리해 관리하겠습니다.' },
+        { k: ['홍보', '대외', '행사', '캠페인'], s: '대외 홍보·캠페인은 기관 로고·문구 사용 규정과 참여 대상 범위를 확인한 뒤 진행해야 합니다.' }
+      ],
+      extra: '응모 결과는 당첨·미당첨·마감으로 구분해 보고하고, 개인정보가 남는 응모는 보관 기간과 파기 방법을 함께 정리하겠습니다.',
+      action: '이번 주 공공기관 이벤트 응모 결과표 작성'
     }
   };
 
@@ -1489,6 +1584,8 @@
       b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); });
     });
     $('#btn-office-info').addEventListener('click', openDirectorSheet);
+    var evtBtn = $('#o-event');
+    if (evtBtn) evtBtn.addEventListener('click', function (e) { e.preventDefault(); openEventSheet(); });
 
     // 사무실 도구
     $('#o-zoom-in').addEventListener('click', function () { Office.zoomBy(1.25); });

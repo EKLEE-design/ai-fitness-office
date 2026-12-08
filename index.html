@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=ebdeb12b">
+<link rel="stylesheet" href="style.css?v=f381b94b">
 </head>
 <body>
 <div class="app">
@@ -22,7 +22,7 @@
       <div class="brand-mark"><img src="logo-mascot.png" alt="AI FITNESS 마스코트" width="76" height="76"></div>
       <div class="brand-txt">
         <h1>AI FITNESS</h1>
-        <p>비서실 · 6개 전문 비서</p>
+        <p>비서실 · 7개 전문 비서</p>
       </div>
     </div>
     <button class="hdr-btn" id="btn-office-info" aria-label="비서실 소개">ℹ︎</button>
@@ -70,11 +70,13 @@
               <button class="hot" data-hot="meeting" style="--x:46%;--y:70.5%;--c:#0EA5E9;--cr:rgba(14,165,233,.22)"><span class="hot-d"></span>중앙 회의실</button>
               <button class="hot" data-hot="spc" style="--x:66%;--y:74.5%;--c:#DB2777;--cr:rgba(219,39,119,.22)"><span class="hot-d"></span>우주체력</button>
               <button class="hot" data-hot="aix" style="--x:65%;--y:81.5%;--c:#16A34A;--cr:rgba(22,163,74,.22)"><span class="hot-d"></span>AI 혁신</button>
+              <button class="hot" data-hot="evt" style="--x:13.5%;--y:80%;--c:#0891B2;--cr:rgba(8,145,178,.22)"><span class="hot-d"></span>대외이벤트</button>
             </div>
           </div>
         </div>
 
         <div class="office-top">
+          <button class="oevent" id="o-event" type="button" title="공공기관 이벤트 보드 열기"><span aria-hidden="true">🎪</span>이벤트 보드</button>
           <div class="office-tools">
             <button class="otool" id="o-zoom-out" aria-label="축소">−</button>
             <button class="otool" id="o-zoom-in" aria-label="확대">＋</button>
@@ -90,6 +92,7 @@
             <button class="rolechip" data-open-role="res"><span class="av" style="--c:#D977061F">📚</span><span>학술연구</span></button>
             <button class="rolechip" data-open-role="spc"><span class="av" style="--c:#DB27771F">🚀</span><span>우주체력</span></button>
             <button class="rolechip" data-open-role="aix"><span class="av" style="--c:#16A34A1F">🤖</span><span>AI혁신</span></button>
+            <button class="rolechip" data-open-role="evt"><span class="av" style="--c:#0891B21F">🎪</span><span>이벤트</span></button>
           </div>
         </div>
       </div>
@@ -166,6 +169,7 @@
         <button class="chip" data-role="res">📚 학술연구</button>
         <button class="chip" data-role="spc">🚀 우주체력</button>
         <button class="chip" data-role="aix">🤖 AI혁신</button>
+        <button class="chip" data-role="evt">🎪 이벤트</button>
       </div>
 
       <div id="board-body"></div>
@@ -179,7 +183,7 @@
     <section class="view" id="view-meeting">
       <div class="sec-head">
         <h2><span class="bar"></span>중앙 회의실</h2>
-        <span class="sub">6개 전문 관점 교차 검토</span>
+        <span class="sub">7개 전문 관점 교차 검토</span>
       </div>
 
       <div class="card meet-form" style="padding:14px">
@@ -259,6 +263,6 @@
 </div>
 <div id="toast"></div>
 
-<script src="app.js?v=ebdeb12b"></script>
+<script src="app.js?v=f381b94b"></script>
 </body>
 </html>

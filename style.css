@@ -274,6 +274,12 @@ main#views{flex:1 1 auto;position:relative;min-height:0;overflow:hidden}
 .btn.sm{min-height:36px;padding:0 12px;font-size:12px;border-radius:11px}
 .btn.block{width:100%}
 .btn:disabled{opacity:.5}
+a.btn{text-decoration:none}
+.evtbox{
+  padding:11px;border-radius:16px;
+  background:linear-gradient(160deg,rgba(8,145,178,.08),rgba(14,165,233,.03));
+  border:1px solid rgba(8,145,178,.20);
+}
 .iconbtn{
   width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
   background:#FFFFFF;border:1px solid var(--line);color:var(--dim);font-size:13px;flex:0 0 auto;
@@ -433,6 +439,17 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
   pointer-events:none;z-index:5;
 }
 .office-tools{display:flex;gap:6px;margin-left:auto;pointer-events:auto}
+.oevent{
+  pointer-events:auto;display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;
+  height:33px;padding:0 11px;border-radius:11px;
+  font-size:10.5px;font-weight:800;letter-spacing:-.35px;color:#0E7490;
+  background:rgba(255,255,255,.88);
+  border:1px solid rgba(8,145,178,.26);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 4px 12px rgba(15,41,74,.12);
+  transition:.18s;white-space:nowrap;
+}
+.oevent:active{transform:scale(.95);border-color:rgba(8,145,178,.5);background:#fff}
 .otool{
   width:33px;height:33px;border-radius:11px;display:grid;place-items:center;font-size:14px;
   background:rgba(255,255,255,.86);

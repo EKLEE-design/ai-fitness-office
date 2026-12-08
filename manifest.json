@@ -1,7 +1,7 @@
 {
   "name": "AI FITNESS 비서실",
   "short_name": "AI FITNESS",
-  "description": "3D 가상 사무실에서 6개 전문 비서에게 업무를 지시하고, 현황·회의록·메모를 관리하는 AI FITNESS 비서실 앱",
+  "description": "3D 가상 사무실에서 7개 전문 비서에게 업무를 지시하고, 현황·회의록·메모를 관리하는 AI FITNESS 비서실 앱",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
