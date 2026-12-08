@@ -1176,6 +1176,11 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
           id: 't_seed_10', title: '차주 출장 일정 및 회의 준비', roles: ['adm'], priority: 'normal', status: 'wait',
           detail: '차주 출장 일정과 회의 안건을 정리하고, 이동 시간을 고려한 준비물·자료 목록을 확인합니다.',
           due: '', repeat: '매주 금 15:00', createdAt: iso(1800), updatedAt: iso(1800)
+        },
+        {
+          id: 't_seed_11', title: '공공기관 이벤트 확인·응모 (매일 10:00)', roles: ['evt'], priority: 'normal', status: 'doing',
+          detail: '매일 오전 10:00 공공기관 이벤트를 확인해 마감·자격·경품을 정리하고, 이름·연락처만 필요한 이벤트는 응모합니다. 추가 정보가 필요하면 응모 전에 승인을 요청합니다.',
+          due: '', repeat: '매일 10:00', createdAt: iso(2600), updatedAt: iso(55)
         }
       ],
       meetings: [],

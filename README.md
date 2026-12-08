@@ -131,7 +131,7 @@ python3 build/make_scene.py
 # 1) style.css / app.js / index.html 수정 후 단일 파일판 재생성
 python3 build/build_singlefile.py     # → AI-Fitness-비서실-모바일.html
 
-# 2) 자동 검증 (DOM 실행 + 런타임 오류 + 기능 105개 항목)
+# 2) 자동 검증 (DOM 실행 + 런타임 오류 + 기능 106개 항목)
 export HAPPY_DOM_PATH=/path/to/happy-dom/lib/index.js   # happy-dom 준비 필요
 node build/verify.mjs                 # 폴더판(index.html + app.js) 검증
 MODE=single node build/verify.mjs     # 단일 파일판 검증
@@ -147,8 +147,8 @@ MODE=single node build/verify.mjs     # 단일 파일판 검증
 | 항목 | 결과 |
 | --- | --- |
 | 단일 파일판 인라인 무결성(스크립트·스타일·로고·씬 base64) | 통과 |
-| DOM 실행 검증 — `index.html` (폴더판) | **105/105 통과**, 런타임 오류 0 |
-| DOM 실행 검증 — `AI-Fitness-비서실-모바일.html` (단일판) | **105/105 통과**, 런타임 오류 0 |
+| DOM 실행 검증 — `index.html` (폴더판) | **106/106 통과**, 런타임 오류 0 |
+| DOM 실행 검증 — `AI-Fitness-비서실-모바일.html` (단일판) | **106/106 통과**, 런타임 오류 0 |
 | 3D 씬 — 핫스팟 9개·전광판 4행·씬 박스 크기 계산·좌표(4~96%) | 통과 |
 | 화면 켜짐 유지 — 기본 켜짐·칩 전환·저장값(localStorage)·탭 복귀 자동 재요청·거절(절전) 안내·미지원 안내 | 통과 |
 | 이벤트 보드 — 상단 버튼·피클 미니앱 딥링크·피클 앱 안내·지시문 복사(미니앱 ID)·비서 시트 CTA | 통과 |
