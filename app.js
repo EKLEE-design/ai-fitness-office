@@ -766,7 +766,11 @@
     if (list.some(function (t) { return t.status === 'review'; })) return STATUS_MAP.review;
     if (list.some(function (t) { return t.status === 'doing'; })) return STATUS_MAP.doing;
     if (list.some(function (t) { return t.status === 'wait'; })) return STATUS_MAP.wait;
-    return STATUS_MAP.done;
+    /* 진행 중 업무가 없고 완료 이력도 없으면 '대기'(배정 전) — 완료로 오해하지 않도록 */
+    var hasDone = (Store.data ? Store.data.tasks : []).some(function (t) {
+      return t.roles && t.roles.indexOf(id) >= 0 && t.status === 'done';
+    });
+    return hasDone ? STATUS_MAP.done : STATUS_MAP.wait;
   }
 
   function openDirectorSheet() {
